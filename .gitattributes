@@ -1,0 +1,2 @@
+*.bin -diff -delta
+*.spm -diff -delta

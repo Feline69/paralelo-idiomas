@@ -1,0 +1,15 @@
+name: Copiar idiomas
+on: { push: { branches: [main], paths: [copiar.py, .github/workflows/copiar.yml] }, workflow_dispatch: {} }
+permissions: { contents: write }
+concurrency: copiar
+jobs:
+  copiar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          git config user.name github-actions
+          git config user.email github-actions@github.com
+          git config http.postBuffer 524288000
+          python3 copiar.py
